@@ -93,7 +93,10 @@ class StreamLightsFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="authorize",
             data_schema=vol.Schema({}),
             errors=errors,
-            description_placeholders={"code": self.device["user_code"]},
+            description_placeholders={
+                "code": self.device["user_code"],
+                "activation_url": "https://www.twitch.tv/activate",
+            },
         )
 
     @staticmethod

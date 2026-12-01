@@ -1,5 +1,6 @@
 """Twitch device authorization and EventSub WebSocket transport."""
 
+import asyncio
 from collections import deque
 from time import monotonic
 from urllib.parse import urlsplit
@@ -112,11 +113,12 @@ class Listener:
                     },
                 )
             except TwitchError as err:
-                if event != "channel.cheer" or err.status != 403:
+                if event != "channel.cheer" or err.status not in (400, 403):
                     raise
 
     async def connect(self, url):
-        ws = await self.session.ws_connect(url, timeout=10)
+        async with asyncio.timeout(15):
+            ws = await self.session.ws_connect(url)
         try:
             message = await ws.receive_json(timeout=12)
             if message["metadata"]["message_type"] != "session_welcome":
