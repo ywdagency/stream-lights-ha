@@ -1,0 +1,13 @@
+{
+  "domain": "stream_lights",
+  "name": "Stream Lights",
+  "categories": ["news_social_media"],
+  "codeowners": ["@ywdagency"],
+  "config_flow": true,
+  "dependencies": ["light"],
+  "documentation": "https://github.com/ywdagency/stream-lights-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/ywdagency/stream-lights-ha/issues",
+  "version": "1.0.0"
+}

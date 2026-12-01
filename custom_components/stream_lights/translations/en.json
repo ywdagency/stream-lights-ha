@@ -1,0 +1,12 @@
+{
+  "title": "Stream Lights",
+  "config": {
+    "step": {
+      "user": {"title": "Select a color light", "description": "Choose the Home Assistant light that viewers can control.", "data": {"light": "Color light"}},
+      "authorize": {"title": "Connect your Twitch channel", "description": "Open [Twitch activation](https://www.twitch.tv/activate) in your browser, enter **{code}**, and approve Stream Lights for HA as the broadcaster. Then select Submit."}
+    },
+    "error": {"unsupported_light": "Choose a light that supports color.", "pending": "Authorization is pending. After approving on Twitch, wait a few seconds and submit again.", "cannot_connect": "Could not reach Twitch. Try again."},
+    "abort": {"auth_failed": "The Twitch code expired or access was denied. Start again.", "cannot_connect": "Could not reach Twitch. Try again.", "already_configured": "This Twitch channel is already connected.", "wrong_account": "Reconnect the original Twitch channel.", "reauth_successful": "Twitch authorization was updated."}
+  },
+  "options": {"step": {"init": {"title": "Choose the light for this channel", "data": {"light": "Color light"}}}, "error": {"unsupported_light": "Choose a light that supports color."}}
+}
